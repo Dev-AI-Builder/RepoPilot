@@ -187,11 +187,14 @@ function evaluateHealth(repo, treeEntries, readmeExists, readmeText) {
   else record('structure', hasGitignore ? 'pass' : 'fail', hasGitignore ? 6 : 0, 6);
 
   if (blobs.length > 0) {
-    const cleanRoot = topLevel.size <= 18;
+    const stdMetaRe =
+      /^(\.github|\.gitignore|\.gitattributes|\.editorconfig|\.prettierrc.*|\.eslintrc.*|readme(\.[a-z0-9]+)?|license(\.[a-z0-9]+)?|licence(\.[a-z0-9]+)?|copying(\.[a-z0-9]+)?|contributing(\.[a-z0-9]+)?|code_of_conduct(\.[a-z0-9]+)?|security(\.[a-z0-9]+)?|changelog(\.[a-z0-9]+)?|changes(\.[a-z0-9]+)?|history(\.[a-z0-9]+)?|release_notes(\.[a-z0-9]+)?)$/i;
+    const projectRootCount = Array.from(topLevel).filter((e) => !stdMetaRe.test(e)).length;
+    const cleanRoot = projectRootCount <= 18;
     record(
       'structure',
       cleanRoot ? 'pass' : 'warn',
-      cleanRoot ? 6 : topLevel.size <= 28 ? 4 : 2,
+      cleanRoot ? 6 : projectRootCount <= 28 ? 4 : 2,
       6,
     );
   } else {

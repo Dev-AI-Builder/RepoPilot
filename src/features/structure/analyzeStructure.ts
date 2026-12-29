@@ -204,7 +204,14 @@ export function analyzeStructureAndContribution(
   }
 
   // 2. Root organization (6 pts)
-  const rootCount = summary.topLevelEntries.length;
+  // Exclude standard community/meta files so repos aren't penalized for files RepoPilot recommends.
+  const STANDARD_ROOT_META_REGEX =
+    /^(\.github|\.gitignore|\.gitattributes|\.editorconfig|\.prettierrc.*|\.eslintrc.*|readme(\.[a-z0-9]+)?|license(\.[a-z0-9]+)?|licence(\.[a-z0-9]+)?|copying(\.[a-z0-9]+)?|contributing(\.[a-z0-9]+)?|code_of_conduct(\.[a-z0-9]+)?|security(\.[a-z0-9]+)?|changelog(\.[a-z0-9]+)?|changes(\.[a-z0-9]+)?|history(\.[a-z0-9]+)?|release_notes(\.[a-z0-9]+)?)$/i;
+  const projectRootEntries = summary.topLevelEntries.filter(
+    (entry) => !STANDARD_ROOT_META_REGEX.test(entry),
+  );
+  const rootCount = projectRootEntries.length;
+  const totalRootCount = summary.topLevelEntries.length;
   const hasLogicalFolders = summary.topLevelEntries.some((entry) =>
     [
       'src',
@@ -239,8 +246,9 @@ export function analyzeStructureAndContribution(
       status: 'pass',
       maxPoints: 6,
       earnedPoints: 6,
-      summary: `${rootCount} top-level entries across ${summary.totalFiles} files.`,
-      reason: 'Repository root looks clean and approachable for new readers.',
+      summary: `${rootCount} project entries at root (${totalRootCount} total including standard docs/meta) across ${summary.totalFiles} files.`,
+      reason:
+        'Repository root looks clean and approachable. Standard community files are excluded from clutter counts.',
       evidence: summary.topLevelEntries.slice(0, 12).join(', '),
     });
   } else if (rootCount <= 28) {
@@ -251,7 +259,7 @@ export function analyzeStructureAndContribution(
       status: 'warn',
       maxPoints: 6,
       earnedPoints: 4,
-      summary: `Repository root has ${rootCount} top-level entries.`,
+      summary: `Repository root has ${rootCount} project entries (${totalRootCount} total).`,
       reason: 'Grouping related scripts, configs, or docs into folders can improve clarity.',
       evidence: summary.topLevelEntries.slice(0, 12).join(', '),
     });
@@ -263,7 +271,7 @@ export function analyzeStructureAndContribution(
       status: 'warn',
       maxPoints: 6,
       earnedPoints: 2,
-      summary: `Busy root directory (${rootCount} top-level entries).`,
+      summary: `Busy root directory (${rootCount} project entries, ${totalRootCount} total).`,
       reason:
         'Large flat root directories make it harder for contributors to navigate the project.',
     });

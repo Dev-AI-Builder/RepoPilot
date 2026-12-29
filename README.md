@@ -8,7 +8,7 @@
 
 RepoPilot is an open-source, free-forever, privacy-first GitHub repository health analyzer. Enter any public GitHub repository URL to inspect its documentation, licensing, structure, contribution readiness, metadata, and link health — completely in your browser with no account, backend, or paid AI API required.
 
-**Live Demo:** https://dev-ai-builder.github.io/RepoPilot/
+**[Live Demo](https://dev-ai-builder.github.io/RepoPilot/)** · [Chrome Extension Release](https://github.com/Dev-AI-Builder/RepoPilot/releases/latest)
 
 ## Features
 

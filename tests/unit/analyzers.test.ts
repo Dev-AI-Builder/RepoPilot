@@ -47,6 +47,19 @@ describe('analyzeStructureAndContribution', () => {
     expect(checks.every((c) => c.status === 'pass')).toBe(true);
   });
 
+  it('excludes standard community/meta files from root-clutter count', () => {
+    const extraConfigs = Array.from({ length: 11 }, (_, i) => ({
+      path: `config-${i}.json`,
+      mode: '100644',
+      type: 'blob' as const,
+      sha: `cfg${i}`,
+    }));
+    const summary = buildStructureSummary([...HEALTHY_TREE, ...extraConfigs], false, 'TypeScript');
+    expect(summary.topLevelEntries.length).toBeGreaterThan(18);
+    const checks = analyzeStructureAndContribution(summary, HEALTHY_REPO, true);
+    expect(checks.find((c) => c.id === 'struct-organization')?.status).toBe('pass');
+  });
+
   it('marks optional enterprise files N/A for small student Python repos', () => {
     const summary = buildStructureSummary(MINIMAL_PY_TREE, false, 'Python');
     expect(summary.archetype).toBe('python');
