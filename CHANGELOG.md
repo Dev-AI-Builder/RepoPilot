@@ -1,0 +1,19 @@
+# Changelog
+
+All notable changes to RepoPilot are documented in this file.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/).
+
+## [1.0.0] - 2026-12-29
+
+### Added
+
+- Client-side React + TypeScript + Vite + Tailwind CSS v4 web application with dark-first and light themes.
+- Strict GitHub URL parser rejecting non-GitHub hosts, credentials, and unsafe schemes.
+- Read-only GitHub REST API service with 10-minute in-memory TTL cache, timeout handling, and rate-limit detection.
+- Independent, fault-isolated analyzers for Repository Metadata, README AST structure, License detection, Project Structure & Contribution Readiness, and Documentation Link Health.
+- Transparent 100-point scoring rubric with normalization for N/A and inconclusive checks.
+- Prioritized recommendations and copyable Markdown/YAML templates in an accessible native `<dialog>` modal.
+- Markdown, JSON, and HTML-escaped printable HTML report exports.
+- Optional metadata-only local analysis history with opt-out and clear controls.
+- Offline Vitest unit & integration test suite and GitHub Actions CI + GitHub Pages deployment workflows.

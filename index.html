@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <script>
+      try {
+        const saved = localStorage.getItem('repopilot:color-scheme');
+        if (saved === 'light' || saved === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = saved;
+        }
+      } catch {
+        // Ignore storage errors (e.g. blocked site data)
+      }
+    </script>
+    <meta
+      name="description"
+      content="RepoPilot — An open-source, privacy-first GitHub repository analyzer that checks documentation, structure, licensing, links, and repository health."
+    />
+    <title>RepoPilot — Make Every Repository Better</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

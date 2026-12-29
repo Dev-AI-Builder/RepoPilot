@@ -1,0 +1,289 @@
+@import 'tailwindcss';
+
+@property --value {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+:root {
+  color-scheme: dark light;
+
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
+
+  /* Semantic surfaces & inks adapting automatically to color-scheme */
+  --bg-canvas: light-dark(#f8fafc, #090d16);
+  --bg-surface: light-dark(#ffffff, #0f1623);
+  --bg-elevated: light-dark(#f1f5f9, #161f31);
+  --bg-code: light-dark(#f1f5f9, #0b101b);
+  --border-subtle: light-dark(#e2e8f0, #1f2b42);
+  --border-strong: light-dark(#cbd5e1, #314261);
+
+  --text-primary: light-dark(#0f172a, #f1f5f9);
+  --text-secondary: light-dark(#475569, #a4b3ca);
+  --text-muted: light-dark(#64748b, #7d8ea8);
+
+  --accent: light-dark(#0284c7, #38bdf8);
+  --accent-strong: light-dark(#0369a1, #0ea5e9);
+  --accent-soft: light-dark(rgb(2 132 199 / 0.1), rgb(56 189 248 / 0.14));
+
+  --status-pass: light-dark(#15803d, #4ade80);
+  --status-pass-bg: light-dark(rgb(21 128 61 / 0.1), rgb(74 222 128 / 0.12));
+  --status-warn: light-dark(#b45309, #fbbf24);
+  --status-warn-bg: light-dark(rgb(180 83 9 / 0.1), rgb(251 191 36 / 0.12));
+  --status-fail: light-dark(#b91c1c, #f87171);
+  --status-fail-bg: light-dark(rgb(185 28 28 / 0.1), rgb(248 113 113 / 0.12));
+  --status-info: light-dark(#4338ca, #818cf8);
+  --status-info-bg: light-dark(rgb(67 56 202 / 0.1), rgb(129 140 248 / 0.12));
+  --status-muted: light-dark(#475569, #94a3b8);
+  --status-muted-bg: light-dark(rgb(100 116 139 / 0.1), rgb(148 163 184 / 0.12));
+
+  --shadow-card: light-dark(0 1px 3px rgb(15 23 42 / 0.06), 0 1px 3px rgb(0 0 0 / 0.3));
+}
+
+/* Fallback if light-dark() is unavailable */
+@supports not (color: light-dark(#fff, #000)) {
+  :root {
+    --bg-canvas: #090d16;
+    --bg-surface: #0f1623;
+    --bg-elevated: #161f31;
+    --bg-code: #0b101b;
+    --border-subtle: #1f2b42;
+    --border-strong: #314261;
+    --text-primary: #f1f5f9;
+    --text-secondary: #a4b3ca;
+    --text-muted: #7d8ea8;
+    --accent: #38bdf8;
+    --accent-strong: #0ea5e9;
+    --accent-soft: rgb(56 189 248 / 0.14);
+    --status-pass: #4ade80;
+    --status-pass-bg: rgb(74 222 128 / 0.12);
+    --status-warn: #fbbf24;
+    --status-warn-bg: rgb(251 191 36 / 0.12);
+    --status-fail: #f87171;
+    --status-fail-bg: rgb(248 113 113 / 0.12);
+    --status-info: #818cf8;
+    --status-info-bg: rgb(129 140 248 / 0.12);
+    --status-muted: #94a3b8;
+    --status-muted-bg: rgb(148 163 184 / 0.12);
+    --shadow-card: 0 1px 3px rgb(0 0 0 / 0.3);
+  }
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family:
+    'Inter',
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+code,
+pre,
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Semantic Progress Ring */
+.progress-ring-wrapper {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+
+progress.progress-ring {
+  --size: 148px;
+  --thickness: 12px;
+  --track-color: var(--bg-elevated);
+  --fill-color: var(--accent);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  appearance: none;
+  background: conic-gradient(var(--fill-color) calc(var(--value) * 1%), var(--track-color) 0);
+  background-clip: border-area;
+  border: var(--thickness) solid transparent;
+  background-origin: border-box;
+  transition: --value 0s ease-in-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  progress.progress-ring {
+    transition-duration: 0.45s;
+  }
+}
+
+@media (forced-colors: active) {
+  progress.progress-ring {
+    forced-color-adjust: none;
+    --fill-color: CanvasText;
+    --track-color: Canvas;
+  }
+}
+
+@supports not (background-clip: border-area) {
+  progress.progress-ring {
+    border: 0;
+    mask-image: radial-gradient(
+      transparent calc(50% - var(--thickness)),
+      black calc(50% - var(--thickness) + 0.5px)
+    );
+    -webkit-mask-image: radial-gradient(
+      transparent calc(50% - var(--thickness)),
+      black calc(50% - var(--thickness) + 0.5px)
+    );
+  }
+}
+
+progress.progress-ring::-webkit-progress-bar,
+progress.progress-ring::-webkit-progress-value,
+progress.progress-ring::-moz-progress-bar {
+  display: none;
+  background: none;
+}
+
+.progress-ring-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Native Modal Dialog */
+dialog.rp-dialog {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 1rem;
+  padding: 0;
+  width: min(760px, calc(100vw - 2rem));
+  max-height: calc(100vh - 3rem);
+  margin: auto;
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.45);
+}
+
+dialog.rp-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.rp-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.rp-dialog::backdrop {
+  background: rgb(5 8 15 / 0.7);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Subtle dot grid for hero */
+.hero-grid {
+  background-image: radial-gradient(circle, var(--border-subtle) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Subtle card surface */
+.rp-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+/* Linear progress bar */
+progress.rp-bar {
+  width: 100%;
+  height: 0.5rem;
+  border-radius: 9999px;
+  overflow: hidden;
+  appearance: none;
+  border: 0;
+  background-color: var(--bg-elevated);
+}
+
+progress.rp-bar::-webkit-progress-bar {
+  background-color: var(--bg-elevated);
+  border-radius: 9999px;
+}
+
+progress.rp-bar::-webkit-progress-value {
+  background-color: var(--bar-color, var(--accent));
+  border-radius: 9999px;
+  transition: width 0.35s ease;
+}
+
+progress.rp-bar::-moz-progress-bar {
+  background-color: var(--bar-color, var(--accent));
+  border-radius: 9999px;
+}
+
+/* Theme toggle icon visibility */
+.theme-icon-dark,
+.theme-icon-light {
+  display: none;
+}
+
+:root[data-resolved-theme='dark'] .theme-icon-light {
+  display: inline-flex;
+}
+
+:root[data-resolved-theme='light'] .theme-icon-dark {
+  display: inline-flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light !important;
+    --bg-canvas: #ffffff !important;
+    --bg-surface: #ffffff !important;
+    --bg-elevated: #f1f5f9 !important;
+    --text-primary: #0f172a !important;
+    --text-secondary: #334155 !important;
+    --border-subtle: #cbd5e1 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
