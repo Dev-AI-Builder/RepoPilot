@@ -75,8 +75,8 @@ export function RepoInputForm({
         </div>
         <button
           type="submit"
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-slate-950 transition hover:opacity-90 active:scale-[0.99] sm:text-base"
-          style={{ backgroundColor: 'var(--accent)' }}
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition hover:opacity-90 active:scale-[0.99] sm:text-base"
+          style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
         >
           Analyze
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

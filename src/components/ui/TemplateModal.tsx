@@ -142,8 +142,8 @@ export function TemplateModal({ template, onClose }: TemplateModalProps) {
                 type="button"
                 autoFocus
                 onClick={handleCopy}
-                className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-slate-950 transition hover:opacity-90"
-                style={{ backgroundColor: 'var(--accent)' }}
+                className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition hover:opacity-90"
+                style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
               >
                 {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                 {copied ? 'Copied' : 'Copy template'}

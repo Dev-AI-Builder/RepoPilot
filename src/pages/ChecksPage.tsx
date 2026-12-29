@@ -51,8 +51,8 @@ export function ChecksPage() {
         </p>
         <Link
           to={`/analyze/${encodeURIComponent(decodedOwner)}/${encodeURIComponent(decodedRepo)}`}
-          className="mt-6 inline-block rounded-lg px-5 py-2.5 text-sm font-semibold text-slate-950"
-          style={{ backgroundColor: 'var(--accent)' }}
+          className="mt-6 inline-block rounded-lg px-5 py-2.5 text-sm font-semibold"
+          style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
         >
           Analyze repository
         </Link>

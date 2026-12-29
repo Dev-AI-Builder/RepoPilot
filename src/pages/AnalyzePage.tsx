@@ -153,8 +153,8 @@ export function AnalyzePage() {
               <button
                 type="button"
                 onClick={() => setAttempt((n) => n + 1)}
-                className="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold text-slate-950"
-                style={{ backgroundColor: 'var(--accent)' }}
+                className="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold"
+                style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
               >
                 <RefreshCw className="h-4 w-4" aria-hidden="true" />
                 Retry

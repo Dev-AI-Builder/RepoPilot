@@ -29,9 +29,10 @@
   --text-secondary: light-dark(#475569, #a4b3ca);
   --text-muted: light-dark(#64748b, #7d8ea8);
 
-  --accent: light-dark(#0284c7, #38bdf8);
-  --accent-strong: light-dark(#0369a1, #0ea5e9);
-  --accent-soft: light-dark(rgb(2 132 199 / 0.1), rgb(56 189 248 / 0.14));
+  --accent: light-dark(#0369a1, #38bdf8);
+  --accent-strong: light-dark(#075985, #0ea5e9);
+  --accent-ink: light-dark(#ffffff, #020617);
+  --accent-soft: light-dark(rgb(3 105 161 / 0.1), rgb(56 189 248 / 0.14));
 
   --status-pass: light-dark(#15803d, #4ade80);
   --status-pass-bg: light-dark(rgb(21 128 61 / 0.1), rgb(74 222 128 / 0.12));
@@ -61,6 +62,7 @@
     --text-muted: #7d8ea8;
     --accent: #38bdf8;
     --accent-strong: #0ea5e9;
+    --accent-ink: #020617;
     --accent-soft: rgb(56 189 248 / 0.14);
     --status-pass: #4ade80;
     --status-pass-bg: rgb(74 222 128 / 0.12);

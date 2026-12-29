@@ -73,9 +73,9 @@ export function HomePage() {
       >
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
           <div className="mb-5 flex justify-center">
-            <Badge variant="accent">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              Open Source · MIT · No Account or AI Key Needed
+            <Badge variant="accent" className="max-w-full whitespace-normal! text-center">
+              <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Open Source · MIT · No Account or AI Key Needed</span>
             </Badge>
           </div>
           <h1
@@ -158,8 +158,8 @@ export function HomePage() {
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link
                   to={`/results/${EXAMPLE_REPORT.owner}/${EXAMPLE_REPORT.repo}`}
-                  className="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-slate-950 transition hover:opacity-90"
-                  style={{ backgroundColor: 'var(--accent)' }}
+                  className="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold transition hover:opacity-90"
+                  style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
                 >
                   Inspect example report
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
