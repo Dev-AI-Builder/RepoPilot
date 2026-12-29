@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { Check, Copy, X } from 'lucide-react';
+import { Check, Copy, Download, X } from 'lucide-react';
 import type { TemplateItem } from '../../types/analysis';
+import { triggerFileDownload } from '../../features/export/exporters';
 
 interface TemplateModalProps {
   template: TemplateItem | null;
@@ -57,6 +58,15 @@ export function TemplateModal({ template, onClose }: TemplateModalProps) {
     } catch {
       // Fallback: ignore if clipboard API denied
     }
+  };
+
+  const handleDownload = () => {
+    if (!template) return;
+    const basename = template.filename.split('/').pop() ?? template.filename;
+    const mime = basename.endsWith('.yml')
+      ? 'text/yaml;charset=utf-8'
+      : 'text/markdown;charset=utf-8';
+    triggerFileDownload(template.content, basename, mime);
   };
 
   return (
@@ -126,7 +136,7 @@ export function TemplateModal({ template, onClose }: TemplateModalProps) {
               RepoPilot never edits your repository automatically. Copy and review before
               committing.
             </p>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => dialogRef.current?.close()}
@@ -137,6 +147,18 @@ export function TemplateModal({ template, onClose }: TemplateModalProps) {
                 }}
               >
                 Close
+              </button>
+              <button
+                type="button"
+                onClick={handleDownload}
+                className="inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-medium transition hover:opacity-80"
+                style={{
+                  borderColor: 'var(--border-strong)',
+                  color: 'var(--text-primary)',
+                }}
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                Download
               </button>
               <button
                 type="button"

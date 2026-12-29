@@ -18,3 +18,4 @@ if (!HTMLDialogElement.prototype.close) {
     this.dispatchEvent(new Event('close'));
   };
 }
+window.scrollTo = () => {};
