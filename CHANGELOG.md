@@ -4,6 +4,14 @@ All notable changes to RepoPilot are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] - 2026-12-29
+
+### Added
+
+- **Shareable Compare URLs** (`#/compare?a=owner/repo&b=owner/repo`): Syncs query params on submit, auto-runs comparison when opened directly, and includes a **Copy share link** button.
+- **Engineering Signals (Informational)**: Detects CI workflows, test suites, Dependabot/Renovate configs, `.editorconfig`, and `.github/funding.yml` — displayed on the Results Dashboard, Compare table, and JSON exports without affecting the 100-point rubric.
+- **Optional Session-Only GitHub Token**: Added an in-memory-only token field on the Privacy page (never stored in `localStorage`/`sessionStorage`, cleared on reload) to raise GitHub's API limit from 60 to 5,000 req/hr for power users.
+
 ## [1.2.0] - 2026-12-29
 
 ### Added

@@ -85,6 +85,13 @@ export function exportReportJson(report: AnalysisReport): string {
         archived: report.metadata.archived,
       },
       archetype: report.structure.archetypeLabel,
+      engineeringSignals: {
+        ciWorkflow: report.structure.detectedFiles.ciWorkflow ?? null,
+        testsDir: report.structure.detectedFiles.testsDir ?? null,
+        dependencyBot: report.structure.detectedFiles.dependencyBot ?? null,
+        editorConfig: report.structure.detectedFiles.editorConfig ?? null,
+        funding: report.structure.detectedFiles.funding ?? null,
+      },
       license: report.license,
       overall: report.overall,
       categories: report.categories,

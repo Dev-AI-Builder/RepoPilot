@@ -1,6 +1,7 @@
 import type { GitHubRepo, GitHubTreeResponse, RateLimitInfo } from '../../types/github';
 import { getCachedValue, setCachedValue } from './cache';
 import { GitHubApiError, parseRateLimitHeaders } from './errors';
+import { getSessionGitHubToken } from './sessionToken';
 
 const GITHUB_API_BASE = 'https://api.github.com';
 const DEFAULT_TIMEOUT_MS = 12_000;
@@ -77,12 +78,15 @@ async function performFetch(
   }
 
   const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  const token = url.startsWith(`${GITHUB_API_BASE}/`) ? getSessionGitHubToken() : null;
+  const authHeader: Record<string, string> = token ? { Authorization: `Bearer ${token}` } : {};
 
   try {
     return await fetchFn(url, {
       method: 'GET',
       headers: {
         Accept: 'application/vnd.github+json',
+        ...authHeader,
         ...headers,
       },
       signal: controller.signal,

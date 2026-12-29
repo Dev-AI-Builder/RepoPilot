@@ -65,6 +65,7 @@ describe('exporters', () => {
     const json = JSON.parse(exportReportJson(EXAMPLE_REPORT));
     expect(json.generator).toBe('RepoPilot');
     expect(json.repository.fullName).toBe(EXAMPLE_REPORT.metadata.full_name);
+    expect(json.engineeringSignals.ciWorkflow).toBe('.github/workflows/ci.yml');
     expect(typeof json.overall.score).toBe('number');
   });
 

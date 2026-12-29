@@ -29,8 +29,20 @@ describe('analyzeRepositoryMetadata', () => {
 
 describe('analyzeStructureAndContribution', () => {
   it('recognizes healthy TypeScript repo archetype and files', () => {
-    const summary = buildStructureSummary(HEALTHY_TREE, false, 'TypeScript');
+    const summary = buildStructureSummary(
+      [
+        ...HEALTHY_TREE,
+        { path: '.github/workflows/ci.yml', mode: '100644', type: 'blob', sha: 'ci1' },
+        { path: 'tests/app.test.ts', mode: '100644', type: 'blob', sha: 'ts1' },
+        { path: '.github/dependabot.yml', mode: '100644', type: 'blob', sha: 'db1' },
+      ],
+      false,
+      'TypeScript',
+    );
     expect(summary.archetype).toBe('javascript');
+    expect(summary.detectedFiles.ciWorkflow).toBe('.github/workflows/ci.yml');
+    expect(summary.detectedFiles.testsDir).toBe('tests/app.test.ts');
+    expect(summary.detectedFiles.dependencyBot).toBe('.github/dependabot.yml');
     const checks = analyzeStructureAndContribution(summary, HEALTHY_REPO, true);
     expect(checks.every((c) => c.status === 'pass')).toBe(true);
   });

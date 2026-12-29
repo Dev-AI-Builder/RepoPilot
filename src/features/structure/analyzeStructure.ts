@@ -112,6 +112,30 @@ export function buildStructureSummary(
         p === 'pull_request_template.md' ||
         p.startsWith('.github/pull_request_template/'),
     ),
+    ciWorkflow: findFile(
+      blobPaths,
+      (p) =>
+        (p.startsWith('.github/workflows/') && (p.endsWith('.yml') || p.endsWith('.yaml'))) ||
+        p === '.gitlab-ci.yml' ||
+        p === '.circleci/config.yml',
+    ),
+    testsDir: findFile(
+      blobPaths,
+      (p) =>
+        /^(tests?|__tests__|spec)\//.test(p) ||
+        /\.(test|spec)\.[a-z0-9]+$/.test(p) ||
+        /(^|\/)test_[^/]+\.py$/.test(p),
+    ),
+    dependencyBot: findFile(
+      blobPaths,
+      (p) =>
+        p === '.github/dependabot.yml' ||
+        p === '.github/dependabot.yaml' ||
+        p === 'renovate.json' ||
+        p === '.github/renovate.json',
+    ),
+    editorConfig: findFile(blobPaths, (p) => p === '.editorconfig'),
+    funding: findFile(blobPaths, (p) => p === '.github/funding.yml'),
   };
 
   return {

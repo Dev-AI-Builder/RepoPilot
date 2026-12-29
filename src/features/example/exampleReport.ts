@@ -330,6 +330,11 @@ export const EXAMPLE_REPORT: AnalysisReport = {
       gitignore: '.gitignore',
       issueTemplate: null,
       prTemplate: '.github/PULL_REQUEST_TEMPLATE.md',
+      ciWorkflow: '.github/workflows/ci.yml',
+      testsDir: 'tests/runner.test.ts',
+      dependencyBot: null,
+      editorConfig: null,
+      funding: null,
     },
   },
   readme: {

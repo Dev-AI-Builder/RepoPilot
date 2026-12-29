@@ -1,6 +1,6 @@
-import { useId, useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, GitCompareArrows, Loader2, Trophy } from 'lucide-react';
+import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { ArrowRight, Check, Copy, GitCompareArrows, Loader2, Trophy } from 'lucide-react';
 import { runRepositoryAnalysis } from '../features/orchestrator';
 import { parseGitHubRepoInput } from '../utils/url';
 import { toUserErrorMessage } from '../services/github/errors';
@@ -18,53 +18,91 @@ interface CompareSlotState {
 const INITIAL_SLOT: CompareSlotState = { loading: false, report: null, error: null };
 
 export function ComparePage() {
-  const [inputA, setInputA] = useState('');
-  const [inputB, setInputB] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [inputA, setInputA] = useState(() => searchParams.get('a') ?? '');
+  const [inputB, setInputB] = useState(() => searchParams.get('b') ?? '');
   const [formError, setFormError] = useState<string | null>(null);
   const [slotA, setSlotA] = useState<CompareSlotState>(INITIAL_SLOT);
   const [slotB, setSlotB] = useState<CompareSlotState>(INITIAL_SLOT);
+  const [copiedLink, setCopiedLink] = useState(false);
+  const autoRanRef = useRef(false);
   const idA = useId();
   const idB = useId();
 
+  const executeCompare = useCallback(
+    async (rawA: string, rawB: string, updateUrl: boolean) => {
+      const parsedA = parseGitHubRepoInput(rawA);
+      const parsedB = parseGitHubRepoInput(rawB);
+
+      if (!parsedA || !parsedB) {
+        setFormError('Enter two valid public GitHub repository URLs (or owner/repo shorthand).');
+        return;
+      }
+
+      if (parsedA.fullName.toLowerCase() === parsedB.fullName.toLowerCase()) {
+        setFormError('Enter two different repositories to compare.');
+        return;
+      }
+
+      if (updateUrl) {
+        setSearchParams({ a: parsedA.fullName, b: parsedB.fullName }, { replace: true });
+      }
+
+      setFormError(null);
+      setCopiedLink(false);
+      setSlotA({ loading: true, report: null, error: null });
+      setSlotB({ loading: true, report: null, error: null });
+
+      const runSlot = async (
+        repoUrl: string,
+        setter: (state: CompareSlotState) => void,
+      ): Promise<void> => {
+        try {
+          const report = await runRepositoryAnalysis({
+            input: repoUrl,
+            checkExternalLinks: false,
+          });
+          setter({ loading: false, report, error: null });
+        } catch (err) {
+          const userErr = toUserErrorMessage(err);
+          setter({ loading: false, report: null, error: userErr.message });
+        }
+      };
+
+      await Promise.all([
+        runSlot(parsedA.canonicalUrl, setSlotA),
+        runSlot(parsedB.canonicalUrl, setSlotB),
+      ]);
+    },
+    [setSearchParams],
+  );
+
+  // Auto-run once when opened via a shared #/compare?a=...&b=... link
+  useEffect(() => {
+    if (autoRanRef.current) return;
+    const paramA = searchParams.get('a');
+    const paramB = searchParams.get('b');
+    if (paramA && paramB) {
+      autoRanRef.current = true;
+      void executeCompare(paramA, paramB, false);
+    }
+  }, [searchParams, executeCompare]);
+
   const handleCompare = async (event: FormEvent) => {
     event.preventDefault();
-    const parsedA = parseGitHubRepoInput(inputA);
-    const parsedB = parseGitHubRepoInput(inputB);
+    await executeCompare(inputA, inputB, true);
+  };
 
-    if (!parsedA || !parsedB) {
-      setFormError('Enter two valid public GitHub repository URLs (or owner/repo shorthand).');
-      return;
+  const handleCopyShareLink = async () => {
+    if (!slotA.report || !slotB.report) return;
+    const shareUrl = `${window.location.origin}${window.location.pathname}#/compare?a=${encodeURIComponent(slotA.report.metadata.full_name)}&b=${encodeURIComponent(slotB.report.metadata.full_name)}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedLink(true);
+      window.setTimeout(() => setCopiedLink(false), 2000);
+    } catch {
+      // Ignore clipboard failure
     }
-
-    if (parsedA.fullName.toLowerCase() === parsedB.fullName.toLowerCase()) {
-      setFormError('Enter two different repositories to compare.');
-      return;
-    }
-
-    setFormError(null);
-    setSlotA({ loading: true, report: null, error: null });
-    setSlotB({ loading: true, report: null, error: null });
-
-    const runSlot = async (
-      repoUrl: string,
-      setter: (state: CompareSlotState) => void,
-    ): Promise<void> => {
-      try {
-        const report = await runRepositoryAnalysis({
-          input: repoUrl,
-          checkExternalLinks: false,
-        });
-        setter({ loading: false, report, error: null });
-      } catch (err) {
-        const userErr = toUserErrorMessage(err);
-        setter({ loading: false, report: null, error: userErr.message });
-      }
-    };
-
-    await Promise.all([
-      runSlot(parsedA.canonicalUrl, setSlotA),
-      runSlot(parsedB.canonicalUrl, setSlotB),
-    ]);
   };
 
   const loadSamplePair = () => {
@@ -101,8 +139,8 @@ export function ComparePage() {
         </h1>
         <p className="mt-2 text-sm sm:text-base" style={{ color: 'var(--text-secondary)' }}>
           Analyze two public GitHub repositories in parallel to compare documentation, structure,
-          licensing, metadata, and contribution readiness. External link probing is skipped in
-          comparison mode for speed.
+          licensing, metadata, and contribution readiness. Shareable links encode only public repo
+          names. External link probing is skipped in comparison mode for speed.
         </p>
       </div>
 
@@ -111,7 +149,7 @@ export function ComparePage() {
           <div>
             <label
               htmlFor={idA}
-              className="mb-1.5 block text-xs font-semibold uppercase tracking-wide"
+              className="mb-1.5 block text-xs font-semibold tracking-wide uppercase"
               style={{ color: 'var(--text-secondary)' }}
             >
               Repository A
@@ -140,7 +178,7 @@ export function ComparePage() {
           <div>
             <label
               htmlFor={idB}
-              className="mb-1.5 block text-xs font-semibold uppercase tracking-wide"
+              className="mb-1.5 block text-xs font-semibold tracking-wide uppercase"
               style={{ color: 'var(--text-secondary)' }}
             >
               Repository B
@@ -265,9 +303,23 @@ export function ComparePage() {
                 </span>
               )}
             </div>
-            <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-              Scope: documentation &amp; repo hygiene only
-            </span>
+            <button
+              type="button"
+              onClick={handleCopyShareLink}
+              className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition hover:opacity-80"
+              style={{
+                borderColor: 'var(--border-strong)',
+                backgroundColor: 'var(--bg-surface)',
+                color: 'var(--accent)',
+              }}
+            >
+              {copiedLink ? (
+                <Check className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : (
+                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              {copiedLink ? 'Link copied' : 'Copy share link'}
+            </button>
           </div>
 
           <div className="grid gap-4 md:grid-cols-2">
@@ -355,7 +407,7 @@ export function ComparePage() {
                 style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-secondary)' }}
               >
                 <tr>
-                  <th className="px-5 py-3.5 font-semibold">Category</th>
+                  <th className="px-5 py-3.5 font-semibold">Category / Signal</th>
                   <th className="px-5 py-3.5 font-mono font-semibold">
                     {reportA.metadata.full_name}
                   </th>
@@ -406,6 +458,38 @@ export function ComparePage() {
                     </tr>
                   );
                 })}
+                {[
+                  { key: 'ciWorkflow', label: 'CI Workflow (info)' },
+                  { key: 'testsDir', label: 'Test Suite (info)' },
+                  { key: 'dependencyBot', label: 'Dependency Bot (info)' },
+                ].map((sig) => (
+                  <tr
+                    key={sig.key}
+                    className="border-t"
+                    style={{ borderColor: 'var(--border-subtle)' }}
+                  >
+                    <td
+                      className="px-5 py-3 text-xs font-medium"
+                      style={{ color: 'var(--text-secondary)' }}
+                    >
+                      {sig.label}
+                    </td>
+                    <td className="px-5 py-3">
+                      <Badge
+                        variant={reportA.structure.detectedFiles[sig.key] ? 'pass' : 'neutral'}
+                      >
+                        {reportA.structure.detectedFiles[sig.key] ? 'Found' : 'None'}
+                      </Badge>
+                    </td>
+                    <td className="px-5 py-3">
+                      <Badge
+                        variant={reportB.structure.detectedFiles[sig.key] ? 'pass' : 'neutral'}
+                      >
+                        {reportB.structure.detectedFiles[sig.key] ? 'Found' : 'None'}
+                      </Badge>
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </section>

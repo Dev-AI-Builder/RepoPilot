@@ -1,9 +1,11 @@
 import '@testing-library/jest-dom/vitest';
 import { beforeEach } from 'vitest';
 import { clearGitHubCache } from '../src/services/github/cache';
+import { setSessionGitHubToken } from '../src/services/github/sessionToken';
 
 beforeEach(() => {
   clearGitHubCache();
+  setSessionGitHubToken(null);
   window.localStorage.clear();
 });
 

@@ -464,6 +464,60 @@ export function ResultsPage() {
         </div>
       </section>
 
+      {/* Engineering Signals (Informational) */}
+      <section className="mt-8">
+        <div className="rp-card rounded-2xl p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-base font-bold" style={{ color: 'var(--text-primary)' }}>
+                Engineering Signals
+              </h2>
+              <p className="mt-0.5 text-xs" style={{ color: 'var(--text-muted)' }}>
+                Informational extras detected in the file tree — not counted toward the 100-point
+                rubric.
+              </p>
+            </div>
+            <Badge variant="neutral">Informational</Badge>
+          </div>
+          <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+            {[
+              { label: 'CI Workflow', path: report.structure.detectedFiles.ciWorkflow },
+              { label: 'Test Suite', path: report.structure.detectedFiles.testsDir },
+              { label: 'Dep. Updates', path: report.structure.detectedFiles.dependencyBot },
+              { label: 'EditorConfig', path: report.structure.detectedFiles.editorConfig },
+              { label: 'Funding File', path: report.structure.detectedFiles.funding },
+            ].map((sig) => (
+              <div
+                key={sig.label}
+                className="rounded-xl border px-3.5 py-2.5 text-xs"
+                style={{
+                  borderColor: 'var(--border-subtle)',
+                  backgroundColor: 'var(--bg-elevated)',
+                }}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+                    {sig.label}
+                  </span>
+                  <Badge variant={sig.path ? 'pass' : 'neutral'}>
+                    {sig.path ? 'Found' : 'None'}
+                  </Badge>
+                </div>
+                {sig.path ? (
+                  <div
+                    className="mt-1 truncate font-mono text-[11px]"
+                    style={{ color: 'var(--text-muted)' }}
+                    title={sig.path}
+                  >
+                    {sig.path}
+                  </div>
+                ) : null}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Recommendations */}
       <section className="mt-10">
         <div className="flex flex-wrap items-center justify-between gap-2">

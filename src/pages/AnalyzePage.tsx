@@ -146,7 +146,11 @@ export function AnalyzePage() {
             </p>
             {error.rateLimit?.remaining === 0 ? (
               <p className="mt-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
-                Estimated reset in {formatResetCountdown(error.rateLimit.resetAt)}.
+                Estimated reset in {formatResetCountdown(error.rateLimit.resetAt)}. Need more quota?{' '}
+                <Link to="/privacy" className="underline" style={{ color: 'var(--accent)' }}>
+                  Add an optional session-only token
+                </Link>
+                .
               </p>
             ) : null}
             <div className="mt-4 flex flex-wrap gap-2">
