@@ -6,6 +6,7 @@ import { ThemeToggle } from './ThemeToggle';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home' },
+  { to: '/compare', label: 'Compare' },
   { to: '/docs', label: 'Docs' },
   { to: '/about', label: 'About' },
   { to: '/privacy', label: 'Privacy' },

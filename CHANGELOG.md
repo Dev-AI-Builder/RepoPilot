@@ -4,6 +4,18 @@ All notable changes to RepoPilot are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-29
+
+### Added
+
+- Side-by-side **Compare** page (`#/compare`) to evaluate two public GitHub repositories across overall score, grade, license, activity, and all 6 categories.
+- Route-level code-splitting with `React.lazy` and `Suspense` to keep the initial bundle lightweight.
+- Direct **Download** button inside the template preview modal to save missing documentation files cleanly.
+
+### Changed
+
+- Mobile layout polish for hero badges and recommendation cards, scroll-to-top restoration on navigation, and stronger light-mode button contrast.
+
 ## [1.0.0] - 2026-12-29
 
 ### Added

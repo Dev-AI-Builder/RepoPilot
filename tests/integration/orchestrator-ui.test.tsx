@@ -106,4 +106,20 @@ describe('App UI integration', () => {
     expect(await screen.findByText(/static example report/i)).toBeInTheDocument();
     expect(screen.getByText(/example-org\/tiny-task-runner/i)).toBeInTheDocument();
   });
+
+  it('navigates to lazy Compare page and validates duplicate or invalid pairs', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('link', { name: /^compare$/i }));
+    expect(
+      await screen.findByRole('heading', { name: /compare two repositories/i }),
+    ).toBeInTheDocument();
+
+    await user.type(screen.getByLabelText(/repository a/i), 'vitejs/vite');
+    await user.type(screen.getByLabelText(/repository b/i), 'vitejs/vite');
+    await user.click(screen.getByRole('button', { name: /compare repositories/i }));
+
+    expect(screen.getByRole('alert')).toHaveTextContent(/two different repositories/i);
+  });
 });

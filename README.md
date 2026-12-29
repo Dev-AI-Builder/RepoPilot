@@ -2,9 +2,13 @@
 
 **Make Every Repository Better.**
 
+[![CI](https://github.com/Dev-AI-Builder/RepoPilot/actions/workflows/ci.yml/badge.svg)](https://github.com/Dev-AI-Builder/RepoPilot/actions/workflows/ci.yml)
+[![Deploy to GitHub Pages](https://github.com/Dev-AI-Builder/RepoPilot/actions/workflows/deploy.yml/badge.svg)](https://github.com/Dev-AI-Builder/RepoPilot/actions/workflows/deploy.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8.svg)](./LICENSE)
+
 RepoPilot is an open-source, free-forever, privacy-first GitHub repository health analyzer. Enter any public GitHub repository URL to inspect its documentation, licensing, structure, contribution readiness, metadata, and link health — completely in your browser with no account, backend, or paid AI API required.
 
-**Live Demo:** https://dev-ai-builder.github.io/RepoPilot/ _(published via GitHub Pages)_
+**Live Demo:** https://dev-ai-builder.github.io/RepoPilot/
 
 ## Features
 
@@ -13,8 +17,9 @@ RepoPilot is an open-source, free-forever, privacy-first GitHub repository healt
 - **License Detector:** Reads GitHub SPDX identifiers and heuristically inspects `LICENSE` text when GitHub returns `NOASSERTION`. Never auto-assigns a license.
 - **Project Structure Checker:** Adapts expectations by project archetype (JavaScript/TS, Python, Rust, Go, Java, .NET, docs-only) so small or student repos are not unfairly penalized.
 - **Documentation Link Checker:** Validates syntax, internal paths, and `#heading` anchors locally against the fetched repository tree; runs bounded, CORS-aware external probes and marks blocked hosts `Inconclusive`.
+- **Side-by-Side Comparison:** Compare two public GitHub repositories simultaneously (`#/compare`) across overall score, license, activity, and category breakdown.
 - **Transparent 100-Point Score:** Every category weight, deduction rationale, and normalization rule for `N/A` / `Inconclusive` checks is visible.
-- **Recommendations & Templates:** Prioritized improvement suggestions paired with copyable Markdown/YAML templates (`README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CHANGELOG.md`, issue/PR templates, `.gitignore`).
+- **Recommendations & Templates:** Prioritized improvement suggestions paired with copyable and downloadable Markdown/YAML templates (`README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CHANGELOG.md`, issue/PR templates, `.gitignore`).
 - **Report Exports:** Download reports as **Markdown**, **JSON**, or strictly escaped **Printable HTML**, or print directly from the browser.
 - **Privacy-First Local History:** Optional metadata-only history in `localStorage` with a one-click clear control and opt-out toggle.
 
@@ -69,7 +74,7 @@ npm run build        # Build production bundle into dist/
 ## Roadmap
 
 - Standalone CLI and GitHub Action for PR checks
-- Repository comparison & multi-repo dashboard
+- Multi-repo health dashboards & history export
 - Community-defined rule packs
 - Optional self-hosted link-check proxy
 
