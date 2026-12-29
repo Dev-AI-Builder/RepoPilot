@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RepoPilot</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="header">
+        <div class="brand">
+          <img src="../icons/icon-48.png" alt="" width="22" height="22" class="logo" />
+          <span>Repo<strong>Pilot</strong></span>
+        </div>
+        <span class="version">v1.2.0</span>
+      </header>
+
+      <form id="repo-form" class="search-form" novalidate>
+        <input
+          id="repo-input"
+          type="text"
+          placeholder="owner/repo or GitHub URL"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Public GitHub repository"
+        />
+        <button type="submit">Check</button>
+      </form>
+
+      <section id="status" class="status" role="status" aria-live="polite" hidden></section>
+      <section id="error" class="error" role="alert" hidden></section>
+
+      <section id="result" class="result" hidden>
+        <div class="hero">
+          <div class="repo-meta">
+            <div id="repo-name" class="repo-name"></div>
+            <div id="repo-sub" class="repo-sub"></div>
+          </div>
+          <div id="score-pill" class="score-pill">
+            <span id="score-num" class="score-num">0</span>
+            <span id="score-grade" class="score-grade">-</span>
+          </div>
+        </div>
+
+        <div id="counts" class="counts"></div>
+        <div id="categories" class="categories"></div>
+
+        <div class="actions">
+          <button id="refresh-btn" type="button" class="btn-secondary">Refresh</button>
+          <a id="full-report-link" class="btn-primary" target="_blank" rel="noopener noreferrer">
+            Full Report
+          </a>
+        </div>
+      </section>
+
+      <footer class="footer">Read-only · Public repos · Cached 10 min</footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "RepoPilot — Live GitHub Repo Grades",
+  "version": "1.2.0",
+  "description": "See live documentation, licensing, structure, and repository health grades directly on public GitHub repositories.",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["https://github.com/*", "https://api.github.com/*"],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "RepoPilot — Repository Health Grade",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "homepage_url": "https://dev-ai-builder.github.io/RepoPilot/"
+}

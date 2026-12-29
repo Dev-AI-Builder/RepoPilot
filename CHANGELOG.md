@@ -4,6 +4,15 @@ All notable changes to RepoPilot are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-29
+
+### Added
+
+- **Chrome Extension (Manifest V3)** in `extension/` (packaged as `repopilot-chrome-extension-v1.2.0.zip` in GitHub Releases):
+  - Shadow-DOM-isolated live grade pill injected directly into public GitHub repository headers.
+  - Compact popup dashboard with live category breakdown, refresh button, manual repo lookup, and one-click link to the full web report.
+  - Read-only public GitHub API checks with 10-minute `chrome.storage.local` caching and generated 16×16, 48×48, and 128×128 PNG icons.
+
 ## [1.1.0] - 2026-12-29
 
 ### Added

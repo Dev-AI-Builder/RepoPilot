@@ -23,6 +23,15 @@ RepoPilot is an open-source, free-forever, privacy-first GitHub repository healt
 - **Report Exports:** Download reports as **Markdown**, **JSON**, or strictly escaped **Printable HTML**, or print directly from the browser.
 - **Privacy-First Local History:** Optional metadata-only history in `localStorage` with a one-click clear control and opt-out toggle.
 
+## Chrome Extension (Live Grades on GitHub)
+
+See live RepoPilot health grades directly inside GitHub repository headers and inspect quick breakdowns from the toolbar popup.
+
+1. Download **`repopilot-chrome-extension-v1.2.0.zip`** from the [latest GitHub Release](https://github.com/Dev-AI-Builder/RepoPilot/releases/latest) and unzip it (or load `extension/` directly).
+2. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select the folder containing `manifest.json`.
+
+See [extension/README.md](./extension/README.md) for permissions details.
+
 ## Installation
 
 ### Prerequisites
