@@ -1,0 +1,56 @@
+name: Release Chrome Extension
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (e.g. v1.2.0)
+        required: true
+        default: v1.2.0
+
+permissions:
+  contents: write
+
+jobs:
+  package-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Package Chrome Extension
+        env:
+          TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          ZIP_NAME="repopilot-chrome-extension-${TAG}.zip"
+          (cd extension && zip -r "../${ZIP_NAME}" . -x ".*" "CHROMEWEBSTORE.md")
+          echo "ZIP_NAME=${ZIP_NAME}" >> "$GITHUB_ENV"
+          echo "TAG=${TAG}" >> "$GITHUB_ENV"
+          ls -lh "${ZIP_NAME}"
+
+      - name: Create or Update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ZIP_NAME" --clobber
+          else
+            gh release create "$TAG" "$ZIP_NAME" \
+              --title "RepoPilot ${TAG} — Chrome Extension" \
+              --notes "### What's New in ${TAG}
+
+- **RepoPilot Chrome Extension (Manifest V3)** — attached below as \`${ZIP_NAME}\`.
+  - Injects a live, Shadow-DOM-isolated health grade pill (\`RepoPilot 89 · A-\`) directly into public GitHub repository headers.
+  - Interactive toolbar popup with overall score, grade, license, pass/warn/fail counts, 6-category bars, manual lookup, refresh button, and one-click link to the full web report.
+  - Read-only public GitHub API calls cached for 10 minutes in \`chrome.storage.local\`.
+  - Real 16×16, 48×48, and 128×128 PNG icons included; strict MV3 CSP (zero inline scripts or \`innerHTML\`).
+
+#### Quick Install
+1. Download \`${ZIP_NAME}\` below and unzip it.
+2. Open \`chrome://extensions\`, enable **Developer mode**, click **Load unpacked**, and select the extracted folder.
+
+**Live Web App:** https://dev-ai-builder.github.io/RepoPilot/"
+          fi
